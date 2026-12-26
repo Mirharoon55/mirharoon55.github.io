@@ -40,7 +40,7 @@ ${body}
 }
 
 // The pages people may search for. Each project page lives in its own repository, under the same address.
-const found = ['', 'amazon-profit-check/', 'slow-query-clinic/', 'ai-app-check/', 'clear-invoice/', 'clear-invoice/support.html', 'phone-assistant/', 'ai-illustrations/'];
+const found = ['', 'amazon-profit-check/', '1099-check/', 'slow-query-clinic/', 'ai-app-check/', 'clear-invoice/', 'clear-invoice/support.html', 'phone-assistant/', 'ai-illustrations/'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${found.map((page) => `<url><loc>${site}${page}</loc></url>`).join('\n')}

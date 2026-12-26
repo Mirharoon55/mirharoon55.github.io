@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who needs a 1099-NEC for 2026? Free check for small businesses</title>
+<meta name="description" content="Paste the payments you made to contractors in 2026 and see who reached the $2,000 threshold. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://mirharoon55.github.io/1099-check/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mirharoon55.github.io/1099-check/">
+<meta property="og:title" content="Who needs a 1099-NEC for 2026?">
+<meta property="og:description" content="Paste the payments you made to contractors in 2026 and see who reached the $2,000 threshold. Runs in your browser, nothing is uploaded.">
+<meta property="og:image" content="https://mirharoon55.github.io/previews/1099-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<style>
+label { display: block; font-weight: 600; margin: 28px 0 6px; }
+textarea { width: 100%; height: 210px; padding: 12px 14px; border: 1px solid var(--soft); border-radius: 6px; background: var(--paper); color: var(--ink); font: 15px/1.5 Consolas, ui-monospace, monospace; white-space: pre; overflow: auto; resize: vertical; }
+.hint { font-size: 15px; color: var(--soft); max-width: none; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+button { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; }
+button.main { background: var(--blue); color: var(--paper); }
+.scroll { overflow-x: auto; margin: 20px 0; }
+.scroll table { max-width: none; min-width: 720px; }
+.scroll th, .scroll td { padding: 10px 18px 10px 0; }
+.scroll thead th { font-size: 15px; }
+.scroll tbody th { color: var(--ink); font-weight: 600; }
+.money { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yes { font-weight: 700; color: var(--blue); }
+#summary { font-size: 22px; font-weight: 600; margin: 32px 0 0; }
+</style>
+</head>
+<body>
+<header><a class="name" href="../">Small tools by Haroon Shahzad</a></header>
+<main>
+<h1>Who needs a <span style="white-space:nowrap">1099-NEC</span> for 2026?</h1>
+<p class="lead">For payments made in 2026, the reporting threshold is $2,000. Before, it was $600. The forms are due Monday, February 1, 2027, because January 31 is a Sunday.</p>
+<label for="list">Payments to contractors for your business</label>
+<p class="hint" id="format">Paste from Excel, Google Sheets or a CSV file. Columns: name, date, amount, how you paid, type. The last two are optional. With a heading line the order does not matter.</p>
+<textarea id="list" aria-describedby="format" spellcheck="false" autocomplete="off"></textarea>
+<div class="buttons"><button class="main" id="check">Check</button><button id="example">Load example</button><button id="clear">Clear</button></div>
+<p class="hint">Your list stays in this browser. Nothing is uploaded or saved.</p>
+<div aria-live="polite"><p id="summary" hidden></p></div>
+<div id="results" hidden>
+<div class="scroll" tabindex="0" role="region" aria-label="Contractors"><table><thead><tr><th scope="col">Contractor</th><th scope="col">1099-NEC?</th><th scope="col" class="money">Counted</th><th scope="col" class="money">Card or app</th><th scope="col">Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button id="download">Download CSV</button>
+</div>
+<ul id="notes"></ul>
+<section>
+<h2>What this does not decide</h2>
+<ul>
+<li>Only payments for your business count. Personal payments are not reported.</li>
+<li>Form 1099-NEC is for services. Goods you bought are not reported on it, and rent goes on Form 1099-MISC.</li>
+<li>Payments by card or payment app are reported by the payment company on Form 1099-K, so they are left out of the total here.</li>
+<li>If you withheld backup tax from someone, you file the form whatever the amount.</li>
+<li>A lawyer's fees are reported even when the law firm is a corporation.</li>
+<li>If you file 10 or more information returns in total, you must file them electronically. The IRS has a free portal for it, called IRIS.</li>
+<li>Your state may have its own rules.</li>
+</ul>
+<p>This is a sorting aid, not tax advice. The rules are in the IRS <a href="https://www.irs.gov/instructions/i1099mec">instructions for Forms 1099-MISC and 1099-NEC</a> and in <a href="https://www.irs.gov/publications/p1099">Publication 1099</a>.</p>
+<p>Need invoices and a list of who still owes you for 2027? <a href="https://aiconcepts2.gumroad.com/l/invoice-workbook-2027">Invoice workbook 2027</a>, for Excel and Google Sheets.</p>
+</section>
+</main>
+<footer><span>Haroon Shahzad</span><a href="mailto:aiconceptshq@gmail.com">aiconceptshq@gmail.com</a><a href="../">More tools</a></footer>
+<script type="module">
+import { check, toCsv } from './check.js';
+const $ = id => document.getElementById(id);
+const EXAMPLE = `Name,Date,Amount,How paid,Type
+Dana Lee,2026-02-10,"$1,200.00",Check,
+Dana Lee,2026-06-15,$950.00,Zelle,
+Oakridge Repairs,2026-03-02,"$3,400.00",ACH,S corp
+Sam Ortiz,2026-04-20,"$1,850.00",Cash,
+Mina Park,2026-05-11,"$2,600.00",Credit card,
+Priya Nair,2026-08-01,$400.00,Check,
+Hill and West Law,2026-09-09,"$2,250.00",Check,Law firm corporation`;
+const WORD = { yes: 'Yes', ask: 'Ask first', close: 'Close', no: 'No' };
+const money = cents => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const cell = (tag, text, className) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; return el; };
+let last = [];
+
+function run() {
+  const { contractors, problems, skippedOtherYears, signsTurned } = check($('list').value);
+  last = contractors;
+  const count = kind => contractors.filter(c => c.result === kind).length;
+  const yes = count('yes');
+  $('summary').hidden = false;
+  $('summary').textContent = contractors.length
+    ? `${yes} ${yes === 1 ? 'needs' : 'need'} a form, ${count('ask')} to ask about, ${count('close')} close, ${count('no')} no`
+    : 'No payments from 2026 found. Paste at least a name, a date and an amount on each line.';
+  $('results').hidden = !contractors.length;
+  $('rows').replaceChildren(...contractors.map(c => {
+    const row = document.createElement('tr'), name = cell('th', c.name);
+    name.scope = 'row';
+    row.append(name, cell('td', WORD[c.result], c.result), cell('td', money(c.countedCents), 'money'), cell('td', money(c.notCountedCents), 'money'), cell('td', c.why));
+    return row;
+  }));
+  const notes = problems.map(p => `Line ${p.line} was not counted: ${p.reason.toLowerCase()}.`);
+  if (skippedOtherYears) notes.unshift(`${skippedOtherYears} ${skippedOtherYears === 1 ? 'payment' : 'payments'} from other years left out.`);
+  if (signsTurned) notes.unshift('Most amounts were negative, as in a bank export, so they were read as money you paid.');
+  $('notes').replaceChildren(...notes.map(text => cell('li', text)));
+}
+
+$('check').onclick = run;
+$('example').onclick = () => { $('list').value = EXAMPLE; run(); };
+$('clear').onclick = () => { $('list').value = ''; last = []; $('summary').hidden = $('results').hidden = true; $('notes').replaceChildren(); $('list').focus(); };
+$('download').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\ufeff' + toCsv(last)], { type: 'text/csv' }));
+  link.download = '1099-check-2026.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+</script>
+</body>
+</html>
