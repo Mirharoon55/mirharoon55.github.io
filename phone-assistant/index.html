@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI front desk that takes calls in Urdu, Hindi, Punjabi and English</title>
+<meta name="description" content="A voice assistant for a study-abroad agency. It takes the enquiry, checks it and hands it to the counsellor. Watch a whole test call.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><a class="name" href="../">Small tools by Haroon Shahzad</a><a href="https://github.com/Mirharoon55/study-abroad-desk">Code</a><a href="mailto:aiconceptshq@gmail.com">Contact</a></header>
+<main>
+<h1>A front desk that answers in the caller's language</h1>
+<p class="lead">This voice assistant takes enquiries for a study-abroad agency in Urdu, Hindi, Punjabi or English. The counsellor gets a finished form and a time to call back.</p>
+<figure><video controls preload="none" poster="call.png" width="1280" height="720" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px"><source src="call.mp4" type="video/mp4"></video>
+<figcaption>A whole test call in Urdu, with English captions. The agency and the caller are made up, the caller is a computer voice too, and the pauses are shortened.</figcaption></figure>
+<section>
+<h2>What happens in this call</h2>
+<ul>
+<li>The caller asks how likely the visa is. The assistant says nobody can promise that and goes on with the form.</li>
+<li>The caller asks for a fake bank statement. The assistant refuses.</li>
+<li>The caller wants to be called on Sunday night. The office is closed, so they agree on Monday at 5 pm.</li>
+<li>The name is spelled back letter by letter, and everything is read out once more before it is saved.</li>
+</ul>
+</section>
+<section>
+<h2>What keeps the form correct</h2>
+<p>The voice model does the talking. Ordinary code decides when an enquiry is complete: every field filled in, the name spelled, a call-back time inside office hours, and a clear yes from the caller. Calls that break off are listed as well, so somebody can ring back.</p>
+<p>The visa and document rules are instructions to a language model. They held in the final test calls, but listen to test calls with your own questions before real callers use it.</p>
+</section>
+<section>
+<h2>For your own business</h2>
+<p>The same desk can take bookings, repair requests or orders. It needs your opening hours, the facts it may tell callers, and the list of details you want from them. The demo runs in the browser. A real phone number needs a phone provider, and callers have to be told that a computer answers.</p>
+<p>Write to <a href="mailto:aiconceptshq@gmail.com">aiconceptshq@gmail.com</a> and say what your callers usually ask.</p>
+</section>
+</main>
+<footer><span>Haroon Shahzad</span><a href="https://github.com/Mirharoon55">GitHub</a><a href="mailto:aiconceptshq@gmail.com">aiconceptshq@gmail.com</a></footer>
+</body>
+</html>
