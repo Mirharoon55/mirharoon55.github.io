@@ -6,9 +6,15 @@ const pages = {
   'clear-invoice/privacy.html': ['Privacy policy: Clear Invoice', 'What Clear Invoice reads, where it is kept, and what leaves your browser.'],
   'clear-invoice/terms.html': ['Terms of service: Clear Invoice', 'The terms for using Clear Invoice.'],
   'clear-invoice/support.html': ['Help: Clear Invoice', 'First steps, common questions and how to reach us.'],
+  'plain-checkbook/index.html': ['Plain Checkbook: a check register for Windows', 'Write down checks, payments and deposits and balance with your bank statement. Offline, paid once, with your records on your own computer.'],
+  'plain-checkbook/privacy.html': ['Privacy policy: Plain Checkbook', 'Where Plain Checkbook keeps your records, and what leaves your computer.'],
+  'plain-checkbook/support.html': ['Help: Plain Checkbook', 'How to add entries, reconcile, import a file and move to another computer.'],
 };
+const names = { 'clear-invoice': 'Clear Invoice', 'plain-checkbook': 'Plain Checkbook' };
 for (const [file, [title, about]] of Object.entries(pages)) {
-  const body = readFileSync('pages/' + file.split('/')[1], 'utf8').trimEnd();
+  const [folder, page] = file.split('/');
+  const name = names[folder];
+  const body = readFileSync(folder === 'clear-invoice' ? `pages/${page}` : `pages/${file}`, 'utf8').trimEnd();
   writeFileSync(file, `<!doctype html>
 <html lang="en">
 <head>
@@ -21,7 +27,7 @@ for (const [file, [title, about]] of Object.entries(pages)) {
 <meta property="og:url" content="${site}${file.replace('index.html', '')}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${about}">
-<meta property="og:image" content="${site}previews/clear-invoice.png">
+<meta property="og:image" content="${site}previews/${folder}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,18 +35,18 @@ for (const [file, [title, about]] of Object.entries(pages)) {
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<header><a class="name" href="./"><img src="icon.png" alt="">Clear Invoice</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></header>
+<header><a class="name" href="./"><img src="icon.png" alt="">${name}</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a>${folder === 'clear-invoice' ? '<a href="terms.html">Terms</a>' : ''}</header>
 <main>
 ${body}
 </main>
-<footer><span>Clear Invoice, by Haroon Shahzad</span><a href="mailto:aiconceptshq@gmail.com">aiconceptshq@gmail.com</a><a href="../">More tools</a></footer>
+<footer><span>${name}, by Haroon Shahzad</span><a href="mailto:aiconceptshq@gmail.com">aiconceptshq@gmail.com</a><a href="../">More tools</a></footer>
 </body>
 </html>
 `);
 }
 
 // The pages people may search for. Each project page lives in its own repository, under the same address.
-const found = ['', 'amazon-profit-check/', '1099-check/', 'slow-query-clinic/', 'ai-app-check/', 'clear-invoice/', 'clear-invoice/support.html', 'phone-assistant/', 'ai-illustrations/'];
+const found = ['', 'amazon-profit-check/', '1099-check/', 'slow-query-clinic/', 'ai-app-check/', 'clear-invoice/', 'clear-invoice/support.html', 'plain-checkbook/', 'plain-checkbook/support.html', 'phone-assistant/', 'ai-illustrations/'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${found.map((page) => `<url><loc>${site}${page}</loc></url>`).join('\n')}
