@@ -6,11 +6,11 @@ const pages = {
   'clear-invoice/privacy.html': ['Privacy policy: Clear Invoice', 'What Clear Invoice reads, where it is kept, and what leaves your browser.'],
   'clear-invoice/terms.html': ['Terms of service: Clear Invoice', 'The terms for using Clear Invoice.'],
   'clear-invoice/support.html': ['Help: Clear Invoice', 'First steps, common questions and how to reach us.'],
-  'plain-checkbook/index.html': ['Plain Checkbook: a check register for Windows', 'Write down checks, payments and deposits and balance with your bank statement. Offline, paid once, with your records on your own computer.'],
-  'plain-checkbook/privacy.html': ['Privacy policy: Plain Checkbook', 'Where Plain Checkbook keeps your records, and what leaves your computer.'],
-  'plain-checkbook/support.html': ['Help: Plain Checkbook', 'How to add entries, reconcile, import a file and move to another computer.'],
+  'plain-checkbook/index.html': ['Offline Checkbook: a check register for Windows', 'Write down checks, payments and deposits and balance with your bank statement. Offline, paid once, with your records on your own computer.'],
+  'plain-checkbook/privacy.html': ['Privacy policy: Offline Checkbook', 'Where Offline Checkbook keeps your records, and what leaves your computer.'],
+  'plain-checkbook/support.html': ['Help: Offline Checkbook', 'How to add entries, reconcile, import a file and move to another computer.'],
 };
-const names = { 'clear-invoice': 'Clear Invoice', 'plain-checkbook': 'Plain Checkbook' };
+const names = { 'clear-invoice': 'Clear Invoice', 'plain-checkbook': 'Offline Checkbook' };
 for (const [file, [title, about]] of Object.entries(pages)) {
   const [folder, page] = file.split('/');
   const name = names[folder];
